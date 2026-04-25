@@ -1,0 +1,24 @@
+{
+  "name": "dev-team-skill",
+  "owner": {
+    "name": "illourr"
+  },
+  "metadata": {
+    "description": "Agentic development workflow skills for coding assistants"
+  },
+  "plugins": [
+    {
+      "name": "dev-team",
+      "source": "./plugins/dev-team",
+      "description": "Run engineering work like a small development team",
+      "author": {
+        "name": "illourr"
+      },
+      "homepage": "https://github.com/illourr/dev-team-skill",
+      "repository": "https://github.com/illourr/dev-team-skill",
+      "license": "MIT",
+      "keywords": ["agentic-coding", "engineering-workflow", "skills", "claude-code"]
+    }
+  ]
+}
+

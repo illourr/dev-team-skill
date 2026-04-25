@@ -1,8 +1,8 @@
 # Dev Team Skill
 
-`dev-team` is a Codex skill for running meaningful engineering work like a small development team.
+`dev-team` is a reusable skill for running meaningful engineering work like a small development team.
 
-It guides Codex through a practical agentic loop:
+It guides coding agents through a practical agentic loop:
 
 1. Clarify only what matters.
 2. Explore the codebase before planning.
@@ -11,9 +11,9 @@ It guides Codex through a practical agentic loop:
 5. Delegate parallel work when safe and authorized.
 6. Implement, validate, review, fix, and prepare for handoff.
 
-The skill is intentionally small. The main workflow lives in `dev-team/SKILL.md`; deeper guidance lives in `dev-team/references/` and is loaded only when useful.
+The skill is intentionally small. The main workflows live in `dev-team/SKILL.md` for Codex and `plugins/dev-team/skills/dev-team/SKILL.md` for Claude Code; deeper guidance lives in `references/` and is loaded only when useful.
 
-## Install
+## Install For Codex
 
 Copy the `dev-team` folder into your Codex skills directory:
 
@@ -23,6 +23,37 @@ cp -R dev-team ~/.codex/skills/dev-team
 ```
 
 Restart Codex so it can pick up the new skill.
+
+## Install For Claude Code
+
+For the short `/dev-team` command, install the standalone Claude Code skill:
+
+```sh
+mkdir -p ~/.claude/skills
+cp -R plugins/dev-team/skills/dev-team ~/.claude/skills/dev-team
+```
+
+Restart Claude Code if the top-level skills directory did not exist before. Otherwise run `/reload-plugins` or continue; Claude Code watches existing skill directories for changes.
+
+For plugin testing or marketplace-style installation, this repo also includes a Claude Code plugin:
+
+```sh
+claude --plugin-dir ./plugins/dev-team
+```
+
+Then invoke the plugin skill from Claude Code. Plugin skills are namespaced by the plugin, so use:
+
+```text
+/dev-team:dev-team implement this feature
+```
+
+To install through Claude Code's plugin marketplace flow:
+
+```text
+/plugin marketplace add illourr/dev-team-skill
+/plugin install dev-team@dev-team-skill
+/reload-plugins
+```
 
 ## Use
 
@@ -70,13 +101,31 @@ dev-team/
     review-rubric.md
     task-splitting.md
     validation-and-rollout.md
+plugins/
+  dev-team/
+    .claude-plugin/
+      plugin.json
+    agents/
+      explorer.md
+      planner.md
+      reviewer.md
+    skills/
+      dev-team/
+        SKILL.md
+        references/
+.claude-plugin/
+  marketplace.json
 ```
 
 ## Compatibility
 
-This repository starts as a Codex skill. The core workflow is tool-agnostic enough to adapt to Claude Code later with a plugin or slash-command wrapper.
+This repository supports:
+
+- Codex skill installation from `dev-team/`
+- Claude Code standalone skill installation from `plugins/dev-team/skills/dev-team/`
+- Claude Code plugin loading from `plugins/dev-team/`
+- Claude Code marketplace installation via `.claude-plugin/marketplace.json`
 
 ## License
 
 MIT
-

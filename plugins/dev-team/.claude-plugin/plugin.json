@@ -1,0 +1,13 @@
+{
+  "name": "dev-team",
+  "description": "Run engineering work like a small development team",
+  "version": "0.1.0",
+  "author": {
+    "name": "illourr"
+  },
+  "homepage": "https://github.com/illourr/dev-team-skill",
+  "repository": "https://github.com/illourr/dev-team-skill",
+  "license": "MIT",
+  "keywords": ["agentic-coding", "engineering-workflow", "skills", "claude-code"]
+}
+
